@@ -127,3 +127,30 @@
     @apply font-sans;
     }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  /* Show only the contenteditable editor container */
+  div[contenteditable="true"] {
+    visibility: visible !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .html2pdf__page-break {
+    border: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+  }
+  .html2pdf__page-break span {
+    display: none !important;
+  }
+}
